@@ -1,8 +1,67 @@
 /* ============================================
    สูตรโกง ค้นหาตัวตนด้วย AI — Landing Page JS
+   เวอร์ชันเพิ่ม GA4 + affiliate ref + Stripe tracking
    ============================================ */
 
+// ============================================
+// AFFILIATE + ANALYTICS HELPERS
+// ============================================
+function getAffiliateRef() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const ref = urlParams.get('ref');
+
+  if (ref) {
+    localStorage.setItem('affiliate_ref', ref);
+    return ref;
+  }
+
+  return localStorage.getItem('affiliate_ref') || 'direct';
+}
+
+function trackEvent(eventName, params = {}) {
+  if (typeof gtag === 'function') {
+    gtag('event', eventName, params);
+  }
+}
+
+function trackAffiliateLanding() {
+  const ref = getAffiliateRef();
+  trackEvent('affiliate_landing', {
+    affiliate_ref: ref
+  });
+}
+
+// ============================================
+// MODAL / BUY BUTTON
+// ============================================
+function openModal() {
+  const ref = getAffiliateRef();
+  const baseUrl = 'https://buy.stripe.com/6oU9AV2vwfSFbVpbdQaIM02';
+  const checkoutUrl = `${baseUrl}?client_reference_id=${encodeURIComponent(ref)}`;
+
+  trackEvent('click_buy', {
+    affiliate_ref: ref
+  });
+
+  window.open(checkoutUrl, '_blank');
+}
+
+function closeModal() {
+  const overlay = document.getElementById('modal-overlay');
+  if (overlay) {
+    overlay.classList.remove('open');
+  }
+  document.body.style.overflow = '';
+}
+
+// Close on ESC key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+  // Track landing with affiliate ref
+  trackAffiliateLanding();
 
   // ============================================
   // 1. NAVBAR — scroll effect
@@ -10,16 +69,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
 
   const handleNavScroll = () => {
-    if (window.scrollY > 60) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
+    if (navbar) {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
     }
   };
 
   window.addEventListener('scroll', handleNavScroll, { passive: true });
   handleNavScroll();
-
 
   // ============================================
   // 2. REVEAL ON SCROLL — intersection observer
@@ -29,9 +89,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        const siblings = Array.from(entry.target.parentElement.querySelectorAll('.reveal'));
+        const parent = entry.target.parentElement;
+        const siblings = parent ? Array.from(parent.querySelectorAll('.reveal')) : [];
         const idx = siblings.indexOf(entry.target);
-        const delay = Math.min(idx * 80, 400);
+        const delay = Math.min(Math.max(idx, 0) * 80, 400);
 
         setTimeout(() => {
           entry.target.classList.add('visible');
@@ -47,7 +108,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealEls.forEach(el => revealObserver.observe(el));
 
-
   // ============================================
   // 3. FLOATING PARTICLES — hero section
   // ============================================
@@ -60,10 +120,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const p = document.createElement('div');
       p.className = 'particle';
 
-      const x        = Math.random() * 100;
+      const x = Math.random() * 100;
       const duration = 6 + Math.random() * 10;
-      const delay    = Math.random() * 10;
-      const size     = Math.random() > 0.7 ? 3 : 2;
+      const delay = Math.random() * 10;
+      const size = Math.random() > 0.7 ? 3 : 2;
 
       p.style.cssText = `
         left: ${x}%;
@@ -79,33 +139,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-
   // ============================================
   // 4. FAQ ACCORDION
   // ============================================
   const faqItems = document.querySelectorAll('.faq-item');
 
-  faqItems.forEach(item => {
+  faqItems.forEach((item, index) => {
     const question = item.querySelector('.faq-question');
-    const answer   = item.querySelector('.faq-answer');
+    const answer = item.querySelector('.faq-answer');
+
+    if (!question || !answer) return;
 
     question.addEventListener('click', () => {
       const isOpen = item.classList.contains('open');
 
-      // Close all
       faqItems.forEach(other => {
         other.classList.remove('open');
-        other.querySelector('.faq-answer').classList.remove('open');
+        const otherAnswer = other.querySelector('.faq-answer');
+        if (otherAnswer) otherAnswer.classList.remove('open');
       });
 
-      // Toggle current
       if (!isOpen) {
         item.classList.add('open');
         answer.classList.add('open');
+
+        trackEvent('faq_open', {
+          faq_index: index + 1,
+          faq_question: question.textContent.trim()
+        });
       }
     });
   });
-
 
   // ============================================
   // 5. SMOOTH SCROLL for anchor links
@@ -113,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');
-      if (href === '#') return;
+      if (!href || href === '#') return;
 
       const target = document.querySelector(href);
       if (!target) return;
@@ -125,7 +189,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-
   // ============================================
   // 6. COUNTER ANIMATION — hero stats
   // ============================================
@@ -136,15 +199,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const numMatch = rawText.match(/^(\d+)/);
     if (!numMatch) return;
 
-    const end      = parseInt(numMatch[1]);
+    const end = parseInt(numMatch[1], 10);
     const duration = 1200;
     const startTime = performance.now();
 
     const update = (currentTime) => {
-      const elapsed  = currentTime - startTime;
+      const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      const eased    = 1 - Math.pow(1 - progress, 3);
-      const current  = Math.round(eased * end);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * end);
 
       el.textContent = current;
 
@@ -165,19 +228,17 @@ document.addEventListener('DOMContentLoaded', () => {
     statsObserver.observe(statsSection);
   }
 
-
   // ============================================
   // 7. BOOK TILT — 3D on mouse move
   // ============================================
   const bookCover = document.querySelector('.book-cover');
+  const heroBook = document.querySelector('.hero-book');
 
-  if (bookCover) {
-    const heroBook = document.querySelector('.hero-book');
-
+  if (bookCover && heroBook) {
     heroBook.addEventListener('mousemove', (e) => {
       const rect = heroBook.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width  - 0.5;
-      const y = (e.clientY - rect.top)  / rect.height - 0.5;
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
 
       bookCover.style.transform = `
         perspective(1000px)
@@ -192,17 +253,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
   // ============================================
   // 8. RIPPLE EFFECT on buttons
   // ============================================
   function addRipple(btn) {
     btn.addEventListener('click', function(e) {
       const ripple = document.createElement('span');
-      const rect   = this.getBoundingClientRect();
-      const size   = Math.max(rect.width, rect.height) * 2;
-      const x      = e.clientX - rect.left - size / 2;
-      const y      = e.clientY - rect.top  - size / 2;
+      const rect = this.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 2;
+      const x = e.clientX - rect.left - size / 2;
+      const y = e.clientY - rect.top - size / 2;
 
       ripple.style.cssText = `
         position: absolute;
@@ -230,7 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
   rippleStyle.textContent = `@keyframes ripple-anim { to { transform: scale(1); opacity: 0; } }`;
   document.head.appendChild(rippleStyle);
 
-
   // ============================================
   // 9. PHASE ITEMS — stagger reveal
   // ============================================
@@ -248,7 +307,6 @@ document.addEventListener('DOMContentLoaded', () => {
     item.style.transitionDelay = `${i * 100}ms`;
     phaseObserver.observe(item);
   });
-
 
   // ============================================
   // 10. SCROLL PROGRESS BAR
@@ -268,18 +326,14 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.appendChild(progressBar);
 
   window.addEventListener('scroll', () => {
-    const scrollTop  = window.scrollY;
-    const docHeight  = document.documentElement.scrollHeight - window.innerHeight;
-    const progress   = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
     progressBar.style.width = progress + '%';
   }, { passive: true });
 
-
-  // Cursor trail removed — was causing visual distraction
-
-
   // ============================================
-  // 12. PAGE MOCK — stagger reveal in preview
+  // 11. PAGE MOCK — stagger reveal in preview
   // ============================================
   const pageMocks = document.querySelectorAll('.page-mock');
   const mockObserver = new IntersectionObserver((entries) => {
@@ -295,18 +349,15 @@ document.addEventListener('DOMContentLoaded', () => {
     mock.style.opacity = '0';
     mock.style.transform = 'translateY(24px)';
     mock.style.transition = `opacity 0.6s ease ${i * 120}ms, transform 0.6s ease ${i * 120}ms`;
-    mock.classList.add('page-mock-hidden');
     mockObserver.observe(mock);
   });
 
-  // Inject page-mock visible style
   const mockStyle = document.createElement('style');
   mockStyle.textContent = `.page-mock.visible { opacity: 1 !important; transform: translateY(0) !important; }`;
   document.head.appendChild(mockStyle);
 
-
   // ============================================
-  // 13. STEP ITEMS — stagger reveal
+  // 12. STEP ITEMS — stagger reveal
   // ============================================
   const stepItems = document.querySelectorAll('.step-item');
   const stepObserver = new IntersectionObserver((entries) => {
@@ -329,23 +380,15 @@ document.addEventListener('DOMContentLoaded', () => {
   stepStyle.textContent = `.step-item.visible { opacity: 1 !important; transform: translateX(0) !important; }`;
   document.head.appendChild(stepStyle);
 
-});
-
-
-// ============================================
-// MODAL — global functions
-// ============================================
-function openModal() {
-  window.open('https://buy.stripe.com/6oU9AV2vwfSFbVpbdQaIM02', '_blank');
-}
-
-function closeModal() {
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-// Close on ESC key
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModal();
+  // ============================================
+  // 13. TRACK SAMPLE PDF CLICKS
+  // ============================================
+  document.querySelectorAll('a[href$=".pdf"]').forEach(link => {
+    link.addEventListener('click', () => {
+      trackEvent('click_sample_pdf', {
+        affiliate_ref: getAffiliateRef(),
+        file_name: link.getAttribute('href') || ''
+      });
+    });
+  });
 });
