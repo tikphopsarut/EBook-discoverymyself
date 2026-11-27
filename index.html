@@ -21,18 +21,6 @@
 </head>
 <body>
 
-  <!-- ===== EARLY BIRD TOP BAR ===== -->
-  <div class="early-bird-topbar" id="earlyBirdBar">
-    <div class="eb-topbar-inner">
-      <span class="eb-fire">🔥</span>
-      <span class="eb-msg">
-        <strong>Early Bird ลด 100 บาท!</strong>
-        ราคาปกติ <s>490 บาท</s> → เหลือ <strong>390 บาท</strong>
-      </span>
-      <button onclick="openModal()" class="eb-topbar-btn">ซื้อตอนนี้ 390 ฿ →</button>
-    </div>
-  </div>
-
   <!-- ===== NAVBAR ===== -->
   <nav class="navbar" id="navbar">
     <div class="nav-container">
@@ -41,7 +29,7 @@
       </div>
       <div class="nav-actions">
         <a href="ตัวอย่าง EBook สูตรโกงค้นหาตัวตน .pdf" target="_blank" class="nav-preview">ดูตัวอย่างฟรี</a>
-        <button onclick="openModal()" class="nav-cta">🐦 Early Bird <s style="opacity:.55;font-size:.85em">490</s> → 390 ฿</button>
+        <button onclick="openModal()" class="nav-cta">ซื้อเลย 390 ฿</button>
       </div>
     </div>
   </nav>
@@ -68,7 +56,7 @@
         <div class="hero-actions reveal">
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;">
             <button onclick="openModal()" class="btn-primary btn-hero-primary btn-pulse">
-              <span>ซื้อเลย 390 บาท <s style="opacity:.55;font-weight:400;font-size:.85em">490</s></span>
+              <span>ซื้อเลย 390 บาท</span>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </button>
             <p class="cta-sub-note">✅ ชำระเงินแล้ว รับ Ebook ทันทีทางอีเมล</p>
@@ -96,7 +84,7 @@
           <div class="stat-divider"></div>
           <div class="stat-item">
             <span class="stat-num" style="color:var(--cyan)">390</span><span class="stat-suffix">฿</span>
-            <span class="stat-label" style="color:#ff6b6b;font-size:.7rem">Early Bird <s style="color:#aaa">490</s></span>
+            <span class="stat-label">ราคา</span>
           </div>
         </div>
       </div>
@@ -298,7 +286,7 @@
           <span>📄 เปิดดูตัวอย่างฟรีเลย</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
         </a>
-        <p class="preview-cta-note">อ่านตัวอย่างแล้วรู้สึกว่าใช่ — Early Bird ตอนนี้ <strong style="color:var(--cyan)">390 บาท</strong> (ปกติ <s>490</s>)</p>
+        <p class="preview-cta-note">อ่านตัวอย่างแล้วรู้สึกว่าใช่ — ราคา <strong style="color:var(--cyan)">390 บาท</strong></p>
       </div>
 
       <!-- CTA หลัง preview -->
@@ -572,7 +560,7 @@
         <div class="compare-row">
           <div class="compare-col col-feature">ค่าใช้จ่าย</div>
           <div class="compare-col col-old bad">คอร์ส / โค้ช ราคาสูง</div>
-          <div class="compare-col col-new good"><strong>390 บาท</strong> <small style="opacity:.7">(Early Bird)</small></div>
+          <div class="compare-col col-new good"><strong>390 บาท</strong></div>
         </div>
         <div class="compare-row">
           <div class="compare-col col-feature">เวลา</div>
@@ -637,66 +625,17 @@
     </div>
   </section>
 
-  <!-- ===== TESTIMONIALS ===== -->
-  <section class="testimonial-section" id="testimonials">
-    <div class="container">
-      <div class="section-label reveal">เสียงจากผู้อ่าน</div>
-      <h2 class="section-title reveal">คนที่ลองใช้แล้วเป็นยังไง?</h2>
-      <div class="testimonial-grid">
-        <div class="testimonial-card reveal">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-text">"อ่านจบแล้วรู้สึกว่า ที่ผ่านมาไม่ใช่เราไม่เก่ง แต่เราแค่ยังไม่รู้จักตัวเองพอ Prompt ในเล่มมันถามได้ตรงจุดมากๆ บางคำถามทำให้เราหยุดคิดนานมาก"</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">P</div>
-            <div>
-              <strong>พิมพ์</strong>
-              <span>พนักงานออฟฟิศ อายุ 28 ปี</span>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card reveal">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-text">"ลองผิดลองถูกมาหลายปี จนมาเจอเล่มนี้ มันไม่ได้บอกว่าคุณควรเป็นอะไร แต่มันช่วยให้คุณได้ยินเสียงของตัวเองชัดขึ้น ราคา 390 Early Bird คุ้มมากครับ"</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">K</div>
-            <div>
-              <strong>กานต์</strong>
-              <span>Freelance อายุ 32 ปี</span>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card reveal">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-text">"ไม่คิดว่าการคุยกับ AI จะทำให้รู้สึกแบบนี้ได้ มันเหมือนได้คุยกับตัวเองในเวอร์ชันที่ฉลาดกว่า Phase 1 แค่ Phase เดียวก็คุ้มแล้วค่ะ"</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">N</div>
-            <div>
-              <strong>นุ่น</strong>
-              <span>นักศึกษาจบใหม่ อายุ 23 ปี</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== PRICING ===== -->
   <section class="pricing-section" id="pricing">
     <div class="container">
       <div class="section-label reveal">ราคา</div>
       <h2 class="section-title reveal">เริ่มต้นค้นหาตัวเองวันนี้</h2>
       <div class="pricing-card reveal pricing-card--earlybird">
-        <div class="pricing-badge">🐦 Early Bird — จำกัดระยะเวลา</div>
         <div class="pricing-book-img">
           <img src="รูป/EBook สูตรโกงค้นหาตัวตน.png" alt="Ebook สูตรโกงค้นหาตัวตนด้วย AI" />
         </div>
         <h3 class="pricing-title">สูตรโกง ค้นหาตัวตน ด้วย AI</h3>
 
-        <!-- Price Anchoring Zone -->
-        <div class="pricing-anchor-zone">
-          <div class="anchor-original">ราคาปกติ <s>490 บาท</s></div>
-          <div class="anchor-saving">คุณประหยัด 100 บาท!</div>
-        </div>
         <div class="pricing-price pricing-price--new">
           <span class="price-amount" style="color:var(--cyan)">390</span>
           <span class="price-currency">บาท</span>
@@ -714,11 +653,6 @@
           <li>✅ อ่านได้ตลอดชีวิต ไม่มีวันหมดอายุ</li>
         </ul>
 
-        <!-- Scarcity/FOMO Strip -->
-        <div class="pricing-scarcity">
-          🔒 ราคานี้เป็น Early Bird เท่านั้น — เมื่อหมดโปรโมชั่น ราคากลับขึ้น 490 บาท ทันที
-        </div>
-
         <div class="pricing-preview-hint">
           <span>📄</span>
           <div>
@@ -732,7 +666,6 @@
         </button>
         <p class="cta-sub-note" style="margin-top:12px;">✅ ชำระเงินแล้ว รับ Ebook ทันทีทางอีเมล</p>
         <p class="pricing-note">💳 รับชำระผ่านพร้อมเพย์ / โอนเงิน / QR Code</p>
-        <p class="pricing-note" style="color:#ff6b6b;margin-top:.25rem">⏳ ราคาปกติ 490 บาท — Early Bird นี้จำกัดระยะเวลา</p>
       </div>
     </div>
   </section>
@@ -860,12 +793,10 @@
         </ul>
 
         <div class="value-price-wrap">
-          <div class="value-price-original">ราคาปกติ <s>490 บาท</s></div>
           <div class="value-price-new">
             <span class="vp-amount">390</span>
             <span class="vp-currency">บาท</span>
           </div>
-          <div class="value-price-saving">🎉 Early Bird — ประหยัด 100 บาท!</div>
         </div>
 
         <button onclick="openModal()" class="btn-primary btn-large btn-pulse" style="width:100%;max-width:420px;justify-content:center;">
@@ -896,7 +827,7 @@
             📖 ดูตัวอย่างฟรีก่อน
           </a>
         </div>
-        <p class="final-cta-note">ซื้อวันนี้ รับ Ebook ทันทีทางอีเมล — Early Bird <strong>390 บาท</strong> จำกัดระยะเวลา อย่าพลาด!</p>
+        <p class="final-cta-note">ซื้อวันนี้ รับ Ebook ทันทีทางอีเมล — ราคา <strong>390 บาท</strong></p>
       </div>
     </div>
   </section>
@@ -920,12 +851,10 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <button class="modal-close" onclick="closeModal()">✕</button>
       <div class="modal-header">
-        <div class="modal-badge">🐦 Early Bird — ราคาพิเศษ!</div>
+        <div class="modal-badge">สั่งซื้อ Ebook</div>
         <h3>สูตรโกง ค้นหาตัวตน ด้วย AI</h3>
         <div class="modal-price-wrap">
-          <div class="modal-price-original">ราคาปกติ <s>490 บาท</s></div>
           <div class="modal-price">390 <span>บาท</span></div>
-          <div class="modal-price-saving">🎉 คุณประหยัด 100 บาท!</div>
         </div>
       </div>
       <div class="modal-body">
@@ -950,7 +879,7 @@
             </div>
             <div class="bank-row">
               <span class="bank-label">จำนวนเงิน</span>
-              <span class="bank-val highlight">390 บาท (Early Bird)</span>
+              <span class="bank-val highlight">390 บาท</span>
             </div>
           </div>
         </div>
